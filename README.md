@@ -48,3 +48,6 @@ python skills/bilingual-douyin-subtitles/scripts/package_clips.py manifest.json 
 用得顺手可以点个 Star。欢迎用 Issue 分享想做的视频类型、遇到的问题和复现步骤，也欢迎用 PR 补充能实际跑通的工作流。
 
 文中的压压配图采用了 Ian Xiaohei Illustrations 的手绘讲解方法。[配图方法与署名](skills/yaya-skill-illustrations/SKILL.md) · [上游许可](skills/yaya-skill-illustrations/NOTICE.md)
+## 许可证
+
+本项目采用 [MIT 许可证](LICENSE)。压压配图 Skill 保留了 Ian Xiaohei Illustrations 的[上游版权与 MIT 许可](skills/yaya-skill-illustrations/LICENSE)。
