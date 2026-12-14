@@ -2,6 +2,12 @@
 
 刷到一条喜欢的视频，想用自己的角色、产品或故事做一条同款？大家好，我是 **解忧造物CEO**。我们做 SoulNexus 时，把找参考、拆镜头、写提示词、出片和发抖音的流程一段段跑过。这个仓库把其中能复用的步骤整理成 Agent Skills，让你拿着自己的素材就能开始。
 
+## 🌐 我自己的模型中转站
+
+**直接访问 [https://api.soulnexus.top](https://api.soulnexus.top)**
+
+这是我自己搭的 **SoulLine 中转站**。做图、做视频要接模型时，可以在这里查看可用模型和 API 文档。
+
 ## 把重复的步骤交给 Agent
 
 ![压压在工作台上把视频素材和 Skill 装配成可交付的结果](assets/illustrations/01-project.webp)
@@ -32,7 +38,7 @@ python skills/bilingual-douyin-subtitles/scripts/package_clips.py manifest.json 
 
 我们想把这条生产链继续拆成可以单独使用的 Skills。先从参考片读出开场、节奏和镜头，再用自己的角色或产品写原创脚本、做分镜、准备模型提示词，最后用已开放的字幕 Skill 做本地化和发布包。**参考拆解、脚本分镜、提示词与模型选择**属于后续开放的模块。
 
-如果你想在网页上管理参考素材、做图和做视频，可以用 SoulNexus 的在线画布和模型中转站。调用生图或生视频前，先核对 SoulLine 当前可用的模型和接口。[打开 SoulNexus](https://soulnexus.top)
+想在网页上管理素材和制作视频，可以使用 [SoulNexus 在线画布](https://soulnexus.top)。需要调用生图或视频模型时，可以去 [SoulLine 模型中转站](https://api.soulnexus.top) 查看当前可用的模型和接口。
 
 ## 💬 进群一起做视频
 
