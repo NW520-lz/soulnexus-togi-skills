@@ -1,30 +1,38 @@
 # 🎬 SoulNexus Video Skills
 
-刷到一条喜欢的视频，想用自己的角色、产品或故事做一条同款？大家好，我是 **解忧造物CEO**。我们在做 SoulNexus 时，把找参考、拆镜头、写提示词、出片和发抖音的流程一段段跑过。现在开始把这些做法整理成可带走的 **Agent Skills**。
+刷到一条喜欢的视频，想用自己的角色、产品或故事做一条同款？大家好，我是 **解忧造物CEO**。我们做 SoulNexus 时，把找参考、拆镜头、写提示词、出片和发抖音的流程一段段跑过。这个仓库把其中能复用的步骤整理成 Agent Skills，让你拿着自己的素材就能开始。
 
-## 现在可以用什么
+## 把重复的步骤交给 Agent
 
-| Skill | 输入 | 交付 |
-| --- | --- | --- |
-| [中英字幕与抖音发布包](skills/bilingual-douyin-subtitles/SKILL.md) | 一条视频或一批视频，附英文 VTT 或带时间码的转写 | 中英双语 SRT、中文 SRT、英文 SRT、可选 1080 × 1920 成片，以及标题、封面字、正文、话题和置顶评论 |
+![压压在工作台上把视频素材和 Skill 装配成可交付的结果](assets/illustrations/01-project.webp)
 
-抖音标题最多 **20 字**，数字、字母、标点和空格都计入。批量脚本会检查标题长度和字幕时间轴。之后会陆续补上参考视频拆解、脚本到分镜、镜头提示词与模型选择。用参考片研究叙事、构图和节奏，再用自己的素材出片。
+你提供本地素材，Agent 读取 `SKILL.md`，按约定处理素材和交付。比如做双语字幕时，Agent 负责校对、翻译和写文案，批量脚本负责按时间轴导出和检查格式。你可以在 Codex、Claude Code 或 Antigravity 里直接让 Agent 读取仓库里的 Skill。使用 Grok、Muse 等客户端时，也可把 Skill 交给它阅读，再在有终端的环境里执行脚本。
 
-## 用自己的 Agent 跑一遍
+## 现在就能用 · 中英字幕与抖音发布包
 
-1. 把这个仓库打开为工作目录，把视频和字幕放在本地。
-2. 在 **Codex、Claude Code、Antigravity（反重力）** 或其他可以读取项目文件并运行命令的 Agent 里，直接给它下面这段指令。**Grok / Muse** 等客户端可先加载 `SKILL.md` 的内容，导出需要有 Python 和 FFmpeg 的终端。
-3. Agent 准备好 [批处理清单](skills/bilingual-douyin-subtitles/references/manifest.md) 后，用 Python 3.9+ 运行导出。需要竖版 MP4 时带上 `--render`，系统需装有 FFmpeg、ffprobe 和中文字体。
+![压压把原视频和英文字幕处理为三种 SRT、竖版成片和抖音文案](assets/illustrations/02-subtitles.webp)
 
-> 读取 `skills/bilingual-douyin-subtitles/SKILL.md`。处理我指定目录里的视频，校对英文、翻译简体中文，输出三份 SRT、抖音竖版 MP4 和发布文案。标题最多 20 字。
+给它一条视频，或给它一整批视频和英文 VTT。Agent 会校对英文并翻成自然的中文。每条交付三份可编辑的 SRT（双语、中文、英文）、可选的 **1080 × 1920 双语成片**，以及标题、封面字、正文、话题和置顶评论。抖音标题最多 **20 字**，数字、字母、标点和空格也计入。
+
+1. 在 Agent 中打开这个仓库，告诉它素材目录。也可以提供其他带时间码的转写。
+2. 提交下面这段指令。Agent 会根据 [批处理清单格式](skills/bilingual-douyin-subtitles/references/manifest.md) 准备输入。
+3. 用 Python 3.9+ 导出，成片还需要 FFmpeg、ffprobe 和中文字体。
+
+> 读取 `skills/bilingual-douyin-subtitles/SKILL.md`。给我指定目录里的视频做中英双语字幕，输出三份 SRT、抖音竖版成片和发布文案。标题最多 20 字。
 
 ```bash
 python skills/bilingual-douyin-subtitles/scripts/package_clips.py manifest.json output --render
 ```
 
-## 🌐 在线体验
+[查看字幕 Skill](skills/bilingual-douyin-subtitles/SKILL.md)
 
-想在网页上做图、做视频或管理参考素材，可以用 SoulNexus 的在线画布和模型中转站。需要调用生图或视频模型时，先核对 SoulLine 当时可用的模型和接口。[打开 SoulNexus](https://soulnexus.top)
+## 从参考片到成片
+
+![压压先看参考片的镜头，再核对原创故事的分镜，确认后交给模型制作](assets/illustrations/03-production.webp)
+
+我们想把这条生产链继续拆成可以单独使用的 Skills。先从参考片读出开场、节奏和镜头，再用自己的角色或产品写原创脚本、做分镜、准备模型提示词，最后用已开放的字幕 Skill 做本地化和发布包。**参考拆解、脚本分镜、提示词与模型选择**属于后续开放的模块。
+
+如果你想在网页上管理参考素材、做图和做视频，可以用 SoulNexus 的在线画布和模型中转站。调用生图或生视频前，先核对 SoulLine 当前可用的模型和接口。[打开 SoulNexus](https://soulnexus.top)
 
 ## 💬 进群一起做视频
 
@@ -38,3 +46,5 @@ python skills/bilingual-douyin-subtitles/scripts/package_clips.py manifest.json 
 ## ❤️ 参与贡献
 
 用得顺手可以点个 Star。欢迎用 Issue 分享想做的视频类型、遇到的问题和复现步骤，也欢迎用 PR 补充能实际跑通的工作流。
+
+文中的压压配图采用了 Ian Xiaohei Illustrations 的手绘讲解方法。[配图方法与署名](skills/yaya-skill-illustrations/SKILL.md) · [上游许可](skills/yaya-skill-illustrations/NOTICE.md)
